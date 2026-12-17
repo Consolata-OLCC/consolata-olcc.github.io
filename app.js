@@ -74,7 +74,7 @@
 
     const openBtn = el("button", { type: "button" });
     const turnBtn = el("button", { type: "button" });
-    let view = "front", rx = 0, ry = 0, restUntil = 0, onScreen = false, start = null;
+    let view = "front", rx = 0, ry = 0, restUntil = 0, onScreen = false, start = null, touched = false;
 
     const apply = () => {
       obj.style.setProperty("--rx", rx + "deg");
@@ -101,20 +101,24 @@
     openBtn.onclick = () => show(view === "open" ? "front" : "open");
     turnBtn.onclick = () => show(view === "back" ? "front" : "back");
 
-    // Only a closed card turns by itself; an open one, or one turned to its back, stays put to be read.
+    // A card turns by itself until someone uses it, then stays as they left it.
     spinners.push({
       spin(step, now) {
-        if (!onScreen || view !== "front" || start || now < restUntil) return;
+        if (!onScreen || touched || start || now < restUntil) return;
         obj.classList.add("spinning");
         ry += step;
         apply();
       },
-      settle() { if (view === "front") show("front"); }
+      settle() {
+        if (view !== "front") return;
+        if (rotating) touched = false;
+        show("front");
+      }
     });
     new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(stage);
 
     const zoomBtn = el("button", { type: "button", textContent: "Zoom" });
-    zoomBtn.onclick = () => openZoom(card, view === "open" ? 2 : view === "back" ? card.pages : 1);
+    zoomBtn.onclick = () => { show(view); openZoom(card, view === "open" ? 2 : view === "back" ? card.pages : 1); };
 
     stage.addEventListener("pointerdown", e => {
       if (e.button) return;
@@ -136,12 +140,13 @@
       obj.classList.remove("dragging");
       if (!start.moved && e.type === "pointerup") (folds ? openBtn : turnBtn).click();
       start = null;
-      restUntil = performance.now() + 2500;
+      if (e.type === "pointerup") touched = true; // a cancelled touch was only the page scrolling
     };
     stage.addEventListener("pointerup", end);
     stage.addEventListener("pointercancel", end);
     addEventListener("resize", () => { if (view === "open") show("open"); });
 
+    for (const b of [openBtn, turnBtn, zoomBtn]) b.addEventListener("click", () => { touched = true; });
     const views = el("div", { className: "views" }, ...(folds ? [openBtn, turnBtn, zoomBtn] : [turnBtn, zoomBtn]));
     return { stage, views, ready: () => {
       // Start already angled, then allow movement, so the first view never sticks flat.
