@@ -1,8 +1,8 @@
 // Everything that changes about the shop lives here.
 window.SHOP = {
-  preview: true,            // shows the "preview" strip; set to false at launch
+  preview: false,           // true shows the "preview" strip
   whatsapp: "254717197752", // receives the orders; anyone using the site can see it
-  apiUrl: "",               // the order sheet's web app address; empty = nothing is saved
+  apiUrl: "https://script.google.com/macros/s/AKfycbzB0ijnChhIKJnBqL5W8k-h46704Q_0m9caLm6dF1KwrMr4AvJxLueKW4Qsc6XZau-yjQ/exec", // the order sheet
   currency: "KSh",
   // Keep the days and Mass times the same as in Code.gs.
   pickupDays: ["2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24"],
@@ -18,7 +18,7 @@ window.SHOP = {
       pages: 4,             // 4 = folds open (front, inside left, inside right, back); 2 = front and back
       about: "The Holy Family under the star, with a verse from 2 Corinthians inside and a blank page for your own message.",
       price: 200,
-      stock: 20             // sample figure
+      stock: 20             // replaced by the order sheet
     },
     {
       id: "holy-family-heart-a5",
@@ -30,7 +30,7 @@ window.SHOP = {
       pages: 4,
       about: "Mary, Joseph and the baby Jesus held in one heart, with a verse from Luke 2 inside and a blank page for your own message.",
       price: 150,
-      stock: 20             // sample figure
+      stock: 20             // replaced by the order sheet
     },
     {
       id: "christmas-friends-a6",
@@ -42,7 +42,7 @@ window.SHOP = {
       pages: 2,
       about: "A Christmas tree, Santa, a reindeer and a snowman for the children, with a verse from Isaiah 9 on the back.",
       price: 100,
-      stock: 20             // sample figure
+      stock: 20             // replaced by the order sheet
     },
     {
       id: "holly-nativity-a6",
@@ -54,7 +54,7 @@ window.SHOP = {
       pages: 2,
       about: "A Christmas wish with holly and the Holy Family, space to sign your name, and a verse from 1 Thessalonians 5 on the back.",
       price: 100,
-      stock: 20             // sample figure
+      stock: 20             // replaced by the order sheet
     },
     {
       id: "crimson-gold-dl",
@@ -66,7 +66,7 @@ window.SHOP = {
       pages: 2,
       about: "A tall, slim card with golden baubles on deep red, and a verse from Luke 2 on the back.",
       price: 100,
-      stock: 20             // sample figure
+      stock: 20             // replaced by the order sheet
     }
   ]
 };
