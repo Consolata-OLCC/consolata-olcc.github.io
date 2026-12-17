@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas cards from Our Lady Consolata SCC</title>
+<meta name="description" content="Choose your cards and collect them after Mass at Consolata Shrine.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Christmas cards from Our Lady Consolata SCC">
+<meta property="og:description" content="Choose your cards and collect them after Mass at Consolata Shrine.">
+<meta property="og:url" content="https://maxstar24.github.io/christmas-cards/">
+<meta property="og:image" content="https://maxstar24.github.io/christmas-cards/images/link-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Five Christmas cards from Our Lady Consolata SCC">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b3566">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<p class="preview-strip" id="preview-strip" hidden>Preview. The stock is a sample, and orders are not saved yet.</p>
+<main>
+  <section class="shop">
+    <header class="intro">
+      <div class="logo">
+        <img src="images/badge.png" width="300" height="335" alt="Consolata Shrine Parish, Westlands">
+        <p>Our Lady Consolata SCC
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0Q12.8 11.2 24 12 12.8 12.8 12 24 11.2 12.8 0 12 11.2 11.2 12 0Z"/></svg>
+        </p>
+      </div>
+      <h1>Christmas cards from Our Lady Consolata</h1>
+      <p>Order here and collect your cards after Mass at Consolata Shrine, any day until 24 December.</p>
+    </header>
+    <div id="cards"></div>
+  </section>
+
+  <section class="order" id="order" aria-labelledby="order-title">
+    <form id="order-form" novalidate>
+      <h2 id="order-title">Your order</h2>
+      <div id="summary" aria-live="polite"></div>
+      <p class="error" id="err-cards" hidden></p>
+
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" autocomplete="name" maxlength="80" aria-describedby="err-name">
+        <p class="error" id="err-name" hidden></p>
+      </div>
+      <div class="field">
+        <label for="phone">WhatsApp number</label>
+        <input id="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="0712 345 678" aria-describedby="phone-note err-phone">
+        <p class="note" id="phone-note">We use it to contact you about this order.</p>
+        <p class="error" id="err-phone" hidden></p>
+      </div>
+      <div class="field">
+        <label for="day">Pickup day</label>
+        <select id="day" aria-describedby="err-day"></select>
+        <p class="error" id="err-day" hidden></p>
+      </div>
+      <fieldset class="field" id="mass-field" aria-describedby="err-mass">
+        <legend>Collect after which Mass?</legend>
+        <div class="masses" id="masses"></div>
+        <p class="error" id="err-mass" hidden></p>
+      </fieldset>
+      <p class="error" id="err-send" role="alert" hidden></p>
+      <button class="primary" id="place" type="submit">Place order</button>
+    </form>
+
+    <div id="done" tabindex="-1" hidden>
+      <h2 id="done-title">One last step: send it to us</h2>
+      <p>Your pickup code is</p>
+      <p class="code" id="code"></p>
+      <p id="done-text"></p>
+      <a class="primary" id="wa" target="_blank" rel="noopener">Send order on WhatsApp</a>
+      <button class="plain" type="button" id="again">Place another order</button>
+    </div>
+  </section>
+
+  <section class="track" id="track" hidden>
+    <form id="track-form" novalidate>
+      <h2>Check an order</h2>
+      <div class="field">
+        <label for="track-code">Pickup code</label>
+        <div class="track-row">
+          <input id="track-code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="CARD-7K4P" aria-describedby="err-track">
+          <button type="submit">Check</button>
+        </div>
+        <p class="error" id="err-track" hidden></p>
+      </div>
+      <div id="track-result" aria-live="polite"></div>
+    </form>
+  </section>
+</main>
+<dialog id="zoom" aria-labelledby="zoom-title">
+  <div class="zoom-top">
+    <h2 id="zoom-title"></h2>
+    <button type="button" id="zoom-close">Close</button>
+  </div>
+  <div class="zoom-view" id="zoom-view"><img id="zoom-img" alt="" draggable="false"></div>
+  <div class="zoom-tools">
+    <div class="zoom-pages" id="zoom-pages"></div>
+    <div class="zoom-level">
+      <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+      <output id="zoom-amount" aria-label="Zoom level"></output>
+      <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+    </div>
+  </div>
+</dialog>
+<a class="bar" id="bar" href="#order" hidden></a>
+<script src="config.js"></script>
+<script src="slots.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
