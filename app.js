@@ -36,6 +36,24 @@
     catch { if (stockState !== "ready") { stockState = "failed"; refresh(); } }
   }
 
+  /* ---------- Slow rotation ---------- */
+  const spinners = [], calm = matchMedia("(prefers-reduced-motion: reduce)");
+  let rotating = !calm.matches, lastFrame = 0;
+  function turn(now) {
+    const step = Math.min(now - lastFrame, 50) * 0.024; // degrees: one full turn in 15 seconds
+    lastFrame = now;
+    if (rotating && !$("zoom").open) spinners.forEach(s => s.spin(step, now));
+    requestAnimationFrame(turn);
+  }
+  function labelRotation() { $("rotation").textContent = rotating ? "Stop the cards turning" : "Turn the cards"; }
+  $("rotation").onclick = () => {
+    rotating = !rotating;
+    labelRotation();
+    spinners.forEach(s => s.settle());
+  };
+  labelRotation();
+  requestAnimationFrame(turn);
+
   /* ---------- 3D card ---------- */
   function makeStage(card) {
     const folds = card.pages === 4;
@@ -56,7 +74,7 @@
 
     const openBtn = el("button", { type: "button" });
     const turnBtn = el("button", { type: "button" });
-    let view = "front", rx = 0, ry = 0;
+    let view = "front", rx = 0, ry = 0, restUntil = 0, onScreen = false, start = null;
 
     const apply = () => {
       obj.style.setProperty("--rx", rx + "deg");
@@ -66,7 +84,11 @@
       view = next;
       const open = view === "open";
       rx = open ? 12 : 5;
-      ry = open ? 0 : view === "back" ? 155 : -32;
+      // Take the short way round from wherever the card has turned to.
+      const aim = open ? 0 : view === "back" ? 155 : -32;
+      ry = aim + 360 * Math.round((ry - aim) / 360);
+      obj.classList.remove("spinning");
+      restUntil = performance.now() + 2500;
       // An open card is twice as wide, so shrink it only as far as the stage needs.
       const room = stage.clientWidth * 0.94 / (obj.offsetWidth * 2);
       obj.style.setProperty("--fit", open ? Math.min(1, room) : 1);
@@ -79,10 +101,21 @@
     openBtn.onclick = () => show(view === "open" ? "front" : "open");
     turnBtn.onclick = () => show(view === "back" ? "front" : "back");
 
+    // Only a closed card turns by itself; an open one, or one turned to its back, stays put to be read.
+    spinners.push({
+      spin(step, now) {
+        if (!onScreen || view !== "front" || start || now < restUntil) return;
+        obj.classList.add("spinning");
+        ry += step;
+        apply();
+      },
+      settle() { if (view === "front") show("front"); }
+    });
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(stage);
+
     const zoomBtn = el("button", { type: "button", textContent: "Zoom" });
     zoomBtn.onclick = () => openZoom(card, view === "open" ? 2 : view === "back" ? card.pages : 1);
 
-    let start = null;
     stage.addEventListener("pointerdown", e => {
       if (e.button) return;
       start = { x: e.clientX, y: e.clientY, rx, ry, moved: false };
@@ -103,6 +136,7 @@
       obj.classList.remove("dragging");
       if (!start.moved && e.type === "pointerup") (folds ? openBtn : turnBtn).click();
       start = null;
+      restUntil = performance.now() + 2500;
     };
     stage.addEventListener("pointerup", end);
     stage.addEventListener("pointercancel", end);
@@ -113,6 +147,7 @@
       // Start already angled, then allow movement, so the first view never sticks flat.
       stage.classList.add("still");
       show("front");
+      restUntil = performance.now() + 1200;
       obj.getBoundingClientRect();
       requestAnimationFrame(() => stage.classList.remove("still"));
     } };

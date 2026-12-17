@@ -1,7 +1,7 @@
 // Everything that changes about the shop lives here.
 window.SHOP = {
   preview: true,            // shows the "preview" strip; set to false at launch
-  whatsapp: "",             // number that receives orders, e.g. "2547XXXXXXXX"
+  whatsapp: "254717197752", // receives the orders; anyone using the site can see it
   apiUrl: "",               // the order sheet's web app address; empty = nothing is saved
   currency: "KSh",
   // Keep the days and Mass times the same as in Code.gs.
